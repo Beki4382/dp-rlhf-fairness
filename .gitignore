@@ -1,0 +1,19 @@
+# macOS
+.DS_Store
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.ipynb_checkpoints/
+
+# Local environments
+.venv/
+venv/
+
+# Credentials / secrets (never commit)
+*.pem
+*.key
+_tok.txt
+*.token
+.env
