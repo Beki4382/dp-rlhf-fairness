@@ -1,0 +1,53 @@
+03:03:21 === supervisor start ===
+[colab] Uploaded 'dp_rlhf_fairness_full.ipynb' to '/content/dp_rlhf_fairness_full.ipynb'
+03:03:33 launched run (exec pid=53563)
+03:12:19 backup FAILED (grid=0 ablation=0 kept)
+03:21:45 backup OK: grid=       2 ablation=0
+03:29:02 backup OK: grid=       4 ablation=0
+03:37:44 backup OK: grid=       6 ablation=0
+03:46:00 backup OK: grid=       9 ablation=0
+03:54:43 backup OK: grid=      11 ablation=0
+04:03:25 backup FAILED (grid=      11 ablation=0 kept)
+04:11:32 backup FAILED (grid=      11 ablation=0 kept)
+04:19:39 backup FAILED (grid=      11 ablation=0 kept)
+04:27:48 backup FAILED (grid=      11 ablation=0 kept)
+04:35:56 backup FAILED (grid=      11 ablation=0 kept)
+04:44:08 backup FAILED (grid=      11 ablation=0 kept)
+04:52:28 backup FAILED (grid=      11 ablation=0 kept)
+05:00:37 backup FAILED (grid=      11 ablation=0 kept)
+05:08:45 backup FAILED (grid=      11 ablation=0 kept)
+05:17:30 backup FAILED (grid=      11 ablation=0 kept)
+05:25:37 backup FAILED (grid=      11 ablation=0 kept)
+05:33:46 backup FAILED (grid=      11 ablation=0 kept)
+05:34:46 RUN COMPLETE detected
+05:35:33 backup FAILED (grid=      11 ablation=0 kept)
+05:35:33 FINAL grab of all artifacts
+[colab] Download failed: File or directory not found: /content/dprlhf_out/results.jsonl
+05:35:35 miss results.jsonl
+[colab] Download failed: File or directory not found: /content/dprlhf_out/results_ablation.jsonl
+05:35:37 miss results_ablation.jsonl
+[colab] Download failed: File or directory not found: /content/dprlhf_out/nonprivate.json
+05:35:39 miss nonprivate.json
+[colab] Download failed: File or directory not found: /content/dprlhf_out/table_main.csv
+05:35:42 miss table_main.csv
+[colab] Download failed: File or directory not found: /content/dprlhf_out/table_privacy.csv
+05:35:44 miss table_privacy.csv
+[colab] Download failed: File or directory not found: /content/dprlhf_out/table_delta_vs_dpsgd.csv
+05:35:47 miss table_delta_vs_dpsgd.csv
+[colab] Download failed: File or directory not found: /content/dprlhf_out/table_gap_vs_np.csv
+05:35:48 miss table_gap_vs_np.csv
+[colab] Download failed: File or directory not found: /content/dprlhf_out/table_ablation.csv
+05:35:49 miss table_ablation.csv
+[colab] Download failed: File or directory not found: /content/dprlhf_out/fig_privacy_fairness.png
+05:35:50 miss fig_privacy_fairness.png
+[colab] Download failed: File or directory not found: /content/dprlhf_out/fig_mechanism.png
+05:35:51 miss fig_mechanism.png
+[colab] Download failed: File or directory not found: /content/dprlhf_out/fig_worst_ci.png
+05:35:53 miss fig_worst_ci.png
+[colab] Download failed: File or directory not found: /content/dprlhf_out/fig_ablation.png
+05:35:56 miss fig_ablation.png
+[colab] Download failed: File or directory not found: /content/dprlhf_out/census_pythia-160m_region.json
+05:35:57 miss census_pythia-160m_region.json
+[colab] Download failed: File or directory not found: /content/dprlhf_out/pairs_region.pkl
+05:35:58 miss pairs_region.pkl
+05:35:58 === supervisor exiting ===

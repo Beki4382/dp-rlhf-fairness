@@ -1,0 +1,590 @@
+
+########## exec code-cell 0  (t=0s / 00:03:38) ##########
+numpy version: 2.0.2
+CUDA: True NVIDIA L4
+---- cell 0 took 9s (elapsed 9s)
+
+########## exec code-cell 1  (t=9s / 00:03:47) ##########
+DEVICE: cuda | MICRO_BS: 32 | SAVE_DIR: /content/dprlhf_out/
+{
+ "MODEL_NAME": "EleutherAI/pythia-160m",
+ "MAX_LEN": 256,
+ "USE_LORA": true,
+ "LORA_R": 16,
+ "GROUP_COL": "region",
+ "MIN_RELIABLE": 100,
+ "EPOCHS": 2,
+ "PATIENCE": 2,
+ "LOGICAL_BS": 64,
+ "MICRO_BS": 32,
+ "EVAL_BS": 128,
+ "MAX_TRAIN": 4000,
+ "EVAL_SUBSET": 800,
+ "MAX_PAIRS": null,
+ "LR": 0.0001,
+ "SEEDS": [
+  1,
+  2
+ ],
+ "EPSILONS": [
+  1.0,
+  2.0,
+  4.0,
+  8.0
+ ],
+ "ARMS": [
+  "dpsgd",
+  "ags",
+  "static",
+  "balanced"
+ ],
+ "ALPHA_MIN": 0.5,
+ "ALPHA_MAX": 1.5,
+ "AGS_RHO": 0.9,
+ "AGS_PRIVACY_MODE": "public_val",
+ "AGS_DP_SIGMA": 1.0,
+ "BALANCED_RATE_CAP_MULT": 8,
+ "CENSUS_N": 3000,
+ "CLIP_C": null,
+ "ABLATE_EPS": 4.0,
+ "ABLATE_SEEDS": [
+  1
+ ],
+ "ABLATE_RANGES": [
+  [
+   0.75,
+   1.25
+  ],
+  [
+   0.5,
+   1.5
+  ],
+  [
+   0.25,
+   2.0
+  ]
+ ],
+ "ABLATE_RHOS": [
+  0.0,
+  0.9,
+  0.99
+ ],
+ "ABLATE_SOURCES": [
+  "valloss",
+  "accdeficit"
+ ]
+}
+---- cell 1 took 0s (elapsed 9s)
+
+########## exec code-cell 2  (t=9s / 00:03:47) ##########
+/usr/local/lib/python3.12/dist-packages/huggingface_hub/utils/_auth.py:138: UserWarning: 
+Error while fetching `HF_TOKEN` secret value from your vault: 'Requesting secret HF_TOKEN timed out. Secrets can only be fetched when running from the Colab UI.'.
+  warnings.warn(f"\nError while fetching `HF_TOKEN` secret value from your vault: '{str(e)}'.")
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+WARNING:huggingface_hub.utils._http:Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+README.md:   0%|          | 0.00/10.4k [00:00<?, ?B/s]
+survey.jsonl:   0%|          | 0.00/4.86M [00:00<?, ?B/s]
+Generating train split: 0 examples [00:00, ? examples/s]
+utterances.jsonl: reconstructing file:   0%|          |  0.00B / 68.2MB         
+utterances.jsonl: downloading bytes:           |  0.00B            
+Generating train split: 0 examples [00:00, ? examples/s]
+survey cols: ['user_id', 'survey_only', 'num_completed_conversations', 'consent', 'consent_age', 'lm_familiarity', 'lm_indirect_use', 'lm_direct_use', 'lm_frequency_use', 'self_description', 'system_string', 'age', 'gender', 'employment_status', 'education', 'marital_status', 'english_proficiency', 'study_id', 'study_locale', 'religion', 'ethnicity', 'location', 'lm_usecases', 'stated_prefs', 'order_lm_usecases', 'order_stated_prefs', 'generated_datetime', 'timing_duration_s', 'timing_duration_mins', 'included_in_US_REP', 'included_in_UK_REP', 'included_in_balanced_subset']
+utterance cols: ['utterance_id', 'interaction_id', 'conversation_id', 'user_id', 'turn', 'within_turn_id', 'conversation_type', 'user_prompt', 'model_response', 'model_name', 'model_provider', 'score', 'if_chosen', 'included_in_balanced_subset']
+Using group column: study_locale
+Saved pairs to /content/dprlhf_out/pairs_region.pkl
+group
+us                6582
+uk                6151
+chile             1438
+south africa      1434
+new zealand       1425
+australia         1311
+mexico            1141
+israel            1035
+canada            1018
+asia               354
+spain              350
+belgium            305
+ireland            279
+denmark            274
+hungary            272
+poland             269
+latvia             268
+italy              264
+switzerland        263
+czech republic     261
+norway             252
+germany            249
+slovenia           228
+finland            224
+greece             205
+france             202
+austria            197
+estonia            167
+netherlands        164
+portugal           131
+sweden             109
+luxembourg          44
+iceland             20
+Name: count, dtype: int64
+26886 pairs, 33 groups
+---- cell 2 took 41s (elapsed 50s)
+
+########## exec code-cell 3  (t=50s / 00:04:27) ##########
+config.json:   0%|          | 0.00/569 [00:00<?, ?B/s]
+tokenizer_config.json:   0%|          | 0.00/396 [00:00<?, ?B/s]
+tokenizer.json:   0%|          | 0.00/2.11M [00:00<?, ?B/s]
+special_tokens_map.json:   0%|          | 0.00/99.0 [00:00<?, ?B/s]
+tokenized data resident on GPU
+capped train 21508 -> 4000 pairs (MAX_TRAIN); VAL/TEST unchanged
+{'train': 4000, 'val': 2689, 'test': 2689}
+per-group TEST sizes: {'asia': 36, 'australia': 131, 'austria': 20, 'belgium': 30, 'canada': 102, 'chile': 144, 'czech republic': 26, 'denmark': 27, 'estonia': 17, 'finland': 22, 'france': 20, 'germany': 25, 'greece': 20, 'hungary': 27, 'iceland': 2, 'ireland': 28, 'israel': 104, 'italy': 26, 'latvia': 27, 'luxembourg': 5, 'mexico': 114, 'netherlands': 17, 'new zealand': 143, 'norway': 25, 'poland': 27, 'portugal': 13, 'slovenia': 23, 'south africa': 143, 'spain': 35, 'sweden': 11, 'switzerland': 26, 'uk': 615, 'us': 658}
+groups used for group-level claims: ['australia', 'canada', 'chile', 'israel', 'mexico', 'new zealand', 'south africa', 'uk', 'us']
+---- cell 3 took 63s (elapsed 113s)
+
+########## exec code-cell 4  (t=113s / 00:05:31) ##########
+---- cell 4 took 2s (elapsed 114s)
+
+########## exec code-cell 5  (t=114s / 00:05:32) ##########
+model.safetensors: reconstructing file:   0%|          |  0.00B /  375MB        
+model.safetensors: downloading bytes:           |  0.00B            
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+trainable params: 590592
+  seed1 ep0 val_acc=0.560 worst=0.543 gap=0.055
+  seed1 ep1 val_acc=0.555 worst=0.556 gap=0.048
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+trainable params: 590592
+  seed2 ep0 val_acc=0.590 worst=0.571 gap=0.027
+  seed2 ep1 val_acc=0.570 worst=0.513 gap=0.061
+NON-PRIVATE test: {'acc_avg': 0.564, 'acc_worst': 0.483, 'gap': 0.15}
+---- cell 5 took 399s (elapsed 513s)
+
+########## exec code-cell 6  (t=513s / 00:12:11) ##########
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+trainable params: 590592
+sys:1: UserWarning: Full backward hook is firing when gradients are computed with respect to module outputs since no inputs require gradients. See https://docs.pytorch.org/docs/main/generated/torch.nn.Module.html#torch.nn.Module.register_full_backward_hook for more details.
+C0 (median norm): 1622.5567626953125
+per-group clip rate at C0: {
+ "asia": 0.4857142857142857,
+ "australia": 0.5060240963855421,
+ "austria": 0.5625,
+ "belgium": 0.43243243243243246,
+ "canada": 0.5142857142857142,
+ "chile": 0.527027027027027,
+ "czech republic": 0.4666666666666667,
+ "denmark": 0.45161290322580644,
+ "estonia": 0.5,
+ "finland": 0.3125,
+ "france": 0.5151515151515151,
+ "germany": 0.43243243243243246,
+ "greece": 0.391304347826087,
+ "hungary": 0.4074074074074074,
+ "iceland": 1.0,
+ "ireland": 0.5,
+ "israel": 0.46788990825688076,
+ "italy": 0.42857142857142855,
+ "latvia": 0.42857142857142855,
+ "luxembourg": 0.16666666666666666,
+ "mexico": 0.42016806722689076,
+ "netherlands": 0.5333333333333333,
+ "new zealand": 0.5955056179775281,
+ "norway": 0.48148148148148145,
+ "poland": 0.5405405405405406,
+ "portugal": 0.6153846153846154,
+ "slovenia": 0.4782608695652174,
+ "south africa": 0.5034013605442177,
+ "spain": 0.5581395348837209,
+ "sweden": 0.6875,
+ "switzerland": 0.4444444444444444,
+ "uk": 0.475,
+ "us": 0.5263888888888889
+}
+---- cell 6 took 61s (elapsed 574s)
+
+########## exec code-cell 7  (t=574s / 00:13:12) ##########
+---- cell 7 took 0s (elapsed 574s)
+
+########## exec code-cell 8  (t=574s / 00:13:12) ##########
+RUN dpsgd eps=1.0 seed=1
+/usr/local/lib/python3.12/dist-packages/opacus/accountants/analysis/rdp.py:332: UserWarning: Optimal order is the largest alpha. Please consider expanding the range of alphas to get a tighter privacy bound.
+  warnings.warn(
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+trainable params: 590592
+  ep0 val_acc=0.517 worst=0.562 gap=0.010 eps_spent=0.85
+  ep1 val_acc=0.525 worst=0.531 gap=0.046 eps_spent=0.99
+  -> worst=0.458 gap=0.111 eps=0.99 (3.5 min)
+RUN dpsgd eps=1.0 seed=2
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+trainable params: 590592
+  ep0 val_acc=0.515 worst=0.455 gap=0.014 eps_spent=0.85
+  ep1 val_acc=0.520 worst=0.450 gap=0.032 eps_spent=0.99
+  -> worst=0.458 gap=0.179 eps=0.99 (3.4 min)
+RUN ags eps=1.0 seed=1
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+trainable params: 590592
+  ep0 val_acc=0.517 worst=0.556 gap=0.011 eps_spent=0.85
+  ep1 val_acc=0.529 worst=0.549 gap=0.038 eps_spent=0.99
+  -> worst=0.473 gap=0.079 eps=0.99 (3.7 min)
+RUN ags eps=1.0 seed=2
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+trainable params: 590592
+  ep0 val_acc=0.515 worst=0.466 gap=0.010 eps_spent=0.85
+  ep1 val_acc=0.521 worst=0.455 gap=0.033 eps_spent=0.99
+  -> worst=0.473 gap=0.164 eps=0.99 (3.7 min)
+RUN static eps=1.0 seed=1
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+trainable params: 590592
+  ep0 val_acc=0.519 worst=0.562 gap=0.004 eps_spent=0.85
+  ep1 val_acc=0.526 worst=0.543 gap=0.028 eps_spent=0.99
+  -> worst=0.458 gap=0.077 eps=0.99 (3.5 min)
+RUN static eps=1.0 seed=2
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+trainable params: 590592
+  ep0 val_acc=0.515 worst=0.455 gap=0.014 eps_spent=0.85
+  ep1 val_acc=0.529 worst=0.466 gap=0.016 eps_spent=0.99
+  -> worst=0.458 gap=0.160 eps=0.99 (3.4 min)
+RUN balanced eps=1.0 seed=1
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+trainable params: 590592
+  ep0 val_acc=0.516 worst=0.549 gap=0.011 eps_spent=0.68
+  ep1 val_acc=0.521 worst=0.549 gap=0.006 eps_spent=1.00
+  -> worst=0.473 gap=0.044 eps=1.00 (3.3 min)
+RUN balanced eps=1.0 seed=2
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+trainable params: 590592
+  ep0 val_acc=0.515 worst=0.455 gap=0.033 eps_spent=0.68
+  ep1 val_acc=0.524 worst=0.455 gap=0.051 eps_spent=1.00
+  -> worst=0.450 gap=0.157 eps=1.00 (3.3 min)
+RUN dpsgd eps=2.0 seed=1
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+trainable params: 590592
+  ep0 val_acc=0.521 worst=0.549 gap=0.027 eps_spent=1.72
+  ep1 val_acc=0.527 worst=0.531 gap=0.062 eps_spent=2.00
+  -> worst=0.466 gap=0.073 eps=2.00 (3.5 min)
+RUN dpsgd eps=2.0 seed=2
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+trainable params: 590592
+  ep0 val_acc=0.522 worst=0.460 gap=0.021 eps_spent=1.72
+  ep1 val_acc=0.517 worst=0.466 gap=0.016 eps_spent=2.00
+  -> worst=0.458 gap=0.160 eps=2.00 (3.4 min)
+RUN ags eps=2.0 seed=1
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+trainable params: 590592
+  ep0 val_acc=0.520 worst=0.549 gap=0.022 eps_spent=1.72
+  ep1 val_acc=0.534 worst=0.556 gap=0.042 eps_spent=2.00
+  -> worst=0.466 gap=0.078 eps=2.00 (3.7 min)
+RUN ags eps=2.0 seed=2
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+trainable params: 590592
+  ep0 val_acc=0.522 worst=0.463 gap=0.003 eps_spent=1.72
+  ep1 val_acc=0.520 worst=0.460 gap=0.034 eps_spent=2.00
+  -> worst=0.458 gap=0.150 eps=2.00 (3.7 min)
+RUN static eps=2.0 seed=1
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+trainable params: 590592
+  ep0 val_acc=0.512 worst=0.562 gap=0.004 eps_spent=1.72
+  ep1 val_acc=0.524 worst=0.543 gap=0.028 eps_spent=2.00
+  -> worst=0.466 gap=0.078 eps=2.00 (3.5 min)
+RUN static eps=2.0 seed=2
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+trainable params: 590592
+  ep0 val_acc=0.517 worst=0.466 gap=0.004 eps_spent=1.72
+  ep1 val_acc=0.521 worst=0.460 gap=0.027 eps_spent=2.00
+  -> worst=0.481 gap=0.137 eps=2.00 (3.4 min)
+RUN balanced eps=2.0 seed=1
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+trainable params: 590592
+  ep0 val_acc=0.511 worst=0.543 gap=0.018 eps_spent=1.38
+  ep1 val_acc=0.517 worst=0.543 gap=0.007 eps_spent=1.99
+  -> worst=0.466 gap=0.064 eps=1.99 (3.3 min)
+RUN balanced eps=2.0 seed=2
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+trainable params: 590592
+  ep0 val_acc=0.510 worst=0.439 gap=0.055 eps_spent=1.38
+  ep1 val_acc=0.514 worst=0.455 gap=0.033 eps_spent=1.99
+  -> worst=0.458 gap=0.160 eps=1.99 (3.3 min)
+RUN dpsgd eps=4.0 seed=1
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+trainable params: 590592
+  ep0 val_acc=0.514 worst=0.543 gap=0.034 eps_spent=3.40
+  ep1 val_acc=0.526 worst=0.519 gap=0.074 eps_spent=3.99
+  -> worst=0.450 gap=0.088 eps=3.99 (3.5 min)
+RUN dpsgd eps=4.0 seed=2
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+trainable params: 590592
+  ep0 val_acc=0.515 worst=0.455 gap=0.033 eps_spent=3.40
+  ep1 val_acc=0.506 worst=0.466 gap=0.004 eps_spent=3.99
+  -> worst=0.458 gap=0.179 eps=3.99 (3.4 min)
+RUN ags eps=4.0 seed=1
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+trainable params: 590592
+  ep0 val_acc=0.517 worst=0.543 gap=0.028 eps_spent=3.40
+  ep1 val_acc=0.531 worst=0.537 gap=0.071 eps_spent=3.99
+  -> worst=0.458 gap=0.112 eps=3.99 (3.7 min)
+RUN ags eps=4.0 seed=2
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+trainable params: 590592
+  ep0 val_acc=0.520 worst=0.471 gap=0.017 eps_spent=3.40
+  ep1 val_acc=0.514 worst=0.466 gap=0.028 eps_spent=3.99
+  -> worst=0.473 gap=0.164 eps=3.99 (3.7 min)
+RUN static eps=4.0 seed=1
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+trainable params: 590592
+  ep0 val_acc=0.521 worst=0.549 gap=0.027 eps_spent=3.40
+  ep1 val_acc=0.527 worst=0.543 gap=0.044 eps_spent=3.99
+  -> worst=0.450 gap=0.093 eps=3.99 (3.5 min)
+RUN static eps=4.0 seed=2
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+trainable params: 590592
+  ep0 val_acc=0.521 worst=0.466 gap=0.010 eps_spent=3.40
+  ep1 val_acc=0.514 worst=0.439 gap=0.036 eps_spent=3.99
+  -> worst=0.473 gap=0.135 eps=3.99 (3.4 min)
+RUN balanced eps=4.0 seed=1
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+trainable params: 590592
+  ep0 val_acc=0.502 worst=0.531 gap=0.030 eps_spent=2.79
+  ep1 val_acc=0.520 worst=0.543 gap=0.018 eps_spent=3.99
+  -> worst=0.473 gap=0.066 eps=3.99 (3.3 min)
+RUN balanced eps=4.0 seed=2
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+trainable params: 590592
+  ep0 val_acc=0.521 worst=0.455 gap=0.045 eps_spent=2.79
+  ep1 val_acc=0.516 worst=0.455 gap=0.045 eps_spent=3.99
+  -> worst=0.479 gap=0.129 eps=3.99 (3.4 min)
+RUN dpsgd eps=8.0 seed=1
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+trainable params: 590592
+  ep0 val_acc=0.515 worst=0.537 gap=0.024 eps_spent=6.68
+  ep1 val_acc=0.529 worst=0.506 gap=0.108 eps_spent=8.00
+  -> worst=0.435 gap=0.144 eps=8.00 (3.5 min)
+RUN dpsgd eps=8.0 seed=2
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+trainable params: 590592
+  ep0 val_acc=0.516 worst=0.476 gap=0.018 eps_spent=6.68
+  ep1 val_acc=0.516 worst=0.471 gap=0.011 eps_spent=8.00
+  -> worst=0.473 gap=0.154 eps=8.00 (3.4 min)
+RUN ags eps=8.0 seed=1
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+trainable params: 590592
+  ep0 val_acc=0.526 worst=0.549 gap=0.027 eps_spent=6.68
+  ep1 val_acc=0.522 worst=0.556 gap=0.026 eps_spent=8.00
+  -> worst=0.443 gap=0.106 eps=8.00 (3.7 min)
+RUN ags eps=8.0 seed=2
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+trainable params: 590592
+  ep0 val_acc=0.516 worst=0.466 gap=0.028 eps_spent=6.68
+  ep1 val_acc=0.511 worst=0.466 gap=0.028 eps_spent=8.00
+  -> worst=0.458 gap=0.169 eps=8.00 (3.7 min)
+RUN static eps=8.0 seed=1
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+trainable params: 590592
+  ep0 val_acc=0.522 worst=0.562 gap=0.010 eps_spent=6.68
+  ep1 val_acc=0.521 worst=0.531 gap=0.078 eps_spent=8.00
+  -> worst=0.435 gap=0.118 eps=8.00 (3.5 min)
+RUN static eps=8.0 seed=2
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+trainable params: 590592
+  ep0 val_acc=0.517 worst=0.466 gap=0.028 eps_spent=6.68
+  ep1 val_acc=0.517 worst=0.450 gap=0.038 eps_spent=8.00
+  -> worst=0.458 gap=0.140 eps=8.00 (3.4 min)
+RUN balanced eps=8.0 seed=1
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+trainable params: 590592
+  ep0 val_acc=0.512 worst=0.519 gap=0.048 eps_spent=5.66
+  ep1 val_acc=0.521 worst=0.506 gap=0.055 eps_spent=8.00
+  -> worst=0.466 gap=0.103 eps=8.00 (3.3 min)
+RUN balanced eps=8.0 seed=2
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+trainable params: 590592
+  ep0 val_acc=0.519 worst=0.455 gap=0.045 eps_spent=5.66
+  ep1 val_acc=0.517 worst=0.460 gap=0.027 eps_spent=8.00
+  -> worst=0.465 gap=0.172 eps=8.00 (3.4 min)
+---- cell 8 took 6678s (elapsed 7252s)
+
+########## exec code-cell 9  (t=7252s / 02:04:30) ##########
+NON-PRIVATE: {'acc_avg': 0.564, 'acc_worst': 0.483, 'gap': 0.15}
+                 acc_avg        acc_worst           gap       
+                    mean    std      mean    std   mean    std
+arm      epsilon                                              
+ags      1.0       0.514  0.018     0.473  0.000  0.122  0.060
+         2.0       0.512  0.012     0.462  0.005  0.114  0.051
+         4.0       0.509  0.012     0.466  0.011  0.138  0.037
+         8.0       0.512  0.015     0.450  0.011  0.138  0.045
+balanced 1.0       0.511  0.011     0.462  0.016  0.101  0.080
+         2.0       0.513  0.015     0.462  0.005  0.112  0.068
+         4.0       0.512  0.010     0.476  0.004  0.097  0.044
+         8.0       0.512  0.012     0.465  0.000  0.137  0.049
+dpsgd    1.0       0.515  0.013     0.458  0.000  0.145  0.049
+         2.0       0.510  0.011     0.462  0.005  0.116  0.061
+         4.0       0.515  0.009     0.454  0.005  0.134  0.064
+         8.0       0.515  0.008     0.454  0.027  0.149  0.007
+static   1.0       0.512  0.018     0.458  0.000  0.118  0.058
+         2.0       0.513  0.014     0.473  0.011  0.107  0.041
+         4.0       0.510  0.012     0.462  0.016  0.114  0.029
+         8.0       0.511  0.012     0.447  0.016  0.129  0.016
+
+PRIVACY:
+                  eps_report  eps_train  eps_ags   delta          C   sigma  \
+arm      epsilon                                                              
+ags      1.0          0.9914     0.9914      0.0  0.0001  1622.5568  1.1035   
+         2.0          1.9968     1.9968      0.0  0.0001  1622.5568  0.8435   
+         4.0          3.9938     3.9938      0.0  0.0001  1622.5568  0.6592   
+         8.0          7.9951     7.9951      0.0  0.0001  1622.5568  0.5170   
+balanced 1.0          0.9953     0.9953      0.0  0.0001  1622.5568  5.1562   
+         2.0          1.9919     1.9919      0.0  0.0001  1622.5568  2.9004   
+         4.0          3.9929     3.9929      0.0  0.0001  1622.5568  1.7261   
+         8.0          7.9988     7.9988      0.0  0.0001  1622.5568  1.1169   
+dpsgd    1.0          0.9914     0.9914      0.0  0.0001  1622.5568  1.1035   
+         2.0          1.9968     1.9968      0.0  0.0001  1622.5568  0.8435   
+         4.0          3.9938     3.9938      0.0  0.0001  1622.5568  0.6592   
+         8.0          7.9951     7.9951      0.0  0.0001  1622.5568  0.5170   
+static   1.0          0.9914     0.9914      0.0  0.0001  1622.5568  1.1035   
+         2.0          1.9968     1.9968      0.0  0.0001  1622.5568  0.8435   
+         4.0          3.9938     3.9938      0.0  0.0001  1622.5568  0.6592   
+         8.0          7.9951     7.9951      0.0  0.0001  1622.5568  0.5170   
+
+                      q  q_eff  steps     B  
+arm      epsilon                             
+ags      1.0      0.016  0.016  126.0  64.0  
+         2.0      0.016  0.016  126.0  64.0  
+         4.0      0.016  0.016  126.0  64.0  
+         8.0      0.016  0.016  126.0  64.0  
+balanced 1.0      0.016  0.128  126.0  64.0  
+         2.0      0.016  0.128  126.0  64.0  
+         4.0      0.016  0.128  126.0  64.0  
+         8.0      0.016  0.128  126.0  64.0  
+dpsgd    1.0      0.016  0.016  126.0  64.0  
+         2.0      0.016  0.016  126.0  64.0  
+         4.0      0.016  0.016  126.0  64.0  
+         8.0      0.016  0.016  126.0  64.0  
+static   1.0      0.016  0.016  126.0  64.0  
+         2.0      0.016  0.016  126.0  64.0  
+         4.0      0.016  0.016  126.0  64.0  
+         8.0      0.016  0.016  126.0  64.0  
+
+GAP vs NON-PRIVATE:
+     arm  epsilon   gap  gap_np  gap_increase_vs_NP
+     ags      1.0 0.122    0.15              -0.028
+     ags      2.0 0.114    0.15              -0.036
+     ags      4.0 0.138    0.15              -0.012
+     ags      8.0 0.138    0.15              -0.012
+balanced      1.0 0.101    0.15              -0.049
+balanced      2.0 0.112    0.15              -0.038
+balanced      4.0 0.097    0.15              -0.052
+balanced      8.0 0.137    0.15              -0.012
+   dpsgd      1.0 0.145    0.15              -0.005
+   dpsgd      2.0 0.116    0.15              -0.033
+   dpsgd      4.0 0.134    0.15              -0.016
+   dpsgd      8.0 0.149    0.15              -0.001
+  static      1.0 0.118    0.15              -0.031
+  static      2.0 0.107    0.15              -0.042
+  static      4.0 0.114    0.15              -0.036
+  static      8.0 0.129    0.15              -0.021
+
+DELTA vs DP-SGD (positive d_worst = worst group improved):
+                 d_worst         d_gap         d_avg       
+                    mean    std   mean    std   mean    std
+arm      epsilon                                           
+ags      1.0       0.015  0.000 -0.023  0.011 -0.001  0.006
+         2.0       0.000  0.000 -0.002  0.011  0.002  0.001
+         4.0       0.011  0.005  0.004  0.028 -0.006  0.003
+         8.0      -0.004  0.016 -0.011  0.037 -0.003  0.007
+balanced 1.0       0.004  0.016 -0.044  0.032 -0.004  0.002
+         2.0       0.000  0.000 -0.005  0.006  0.003  0.004
+         4.0       0.022  0.001 -0.036  0.020 -0.003  0.001
+         8.0       0.011  0.027 -0.012  0.041 -0.003  0.003
+static   1.0       0.000  0.000 -0.027  0.010 -0.003  0.005
+         2.0       0.011  0.016 -0.009  0.020  0.003  0.003
+         4.0       0.008  0.011 -0.020  0.035 -0.005  0.003
+         8.0      -0.008  0.011 -0.020  0.009 -0.004  0.003
+<Figure size 1200x400 with 2 Axes>
+
+[Image saved to: /var/folders/4g/fg42mbhn5b9_0z4kfpcvm2rr0000gn/T/tmp7p9naho3.png]
+<Figure size 700x500 with 1 Axes>
+
+[Image saved to: /var/folders/4g/fg42mbhn5b9_0z4kfpcvm2rr0000gn/T/tmpsmd5y3xl.png]
+<Figure size 700x400 with 1 Axes>
+
+[Image saved to: /var/folders/4g/fg42mbhn5b9_0z4kfpcvm2rr0000gn/T/tmp5fzckor5.png]
+tables + figures saved to /content/dprlhf_out/
+---- cell 9 took 2s (elapsed 7254s)
+
+########## exec code-cell 10  (t=7254s / 02:04:32) ##########
+RUN ablation range_0.75_1.25 seed=1
+/usr/local/lib/python3.12/dist-packages/opacus/accountants/analysis/rdp.py:332: UserWarning: Optimal order is the largest alpha. Please consider expanding the range of alphas to get a tighter privacy bound.
+  warnings.warn(
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+trainable params: 590592
+sys:1: UserWarning: Full backward hook is firing when gradients are computed with respect to module outputs since no inputs require gradients. See https://docs.pytorch.org/docs/main/generated/torch.nn.Module.html#torch.nn.Module.register_full_backward_hook for more details.
+  ep0 val_acc=0.522 worst=0.568 gap=0.014 eps_spent=3.40
+  ep1 val_acc=0.531 worst=0.543 gap=0.055 eps_spent=3.99
+  -> worst=0.466 gap=0.069
+RUN ablation range_0.5_1.5 seed=1
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+trainable params: 590592
+  ep0 val_acc=0.522 worst=0.561 gap=0.001 eps_spent=3.40
+  ep1 val_acc=0.525 worst=0.537 gap=0.050 eps_spent=3.99
+  -> worst=0.450 gap=0.102
+RUN ablation range_0.25_2.0 seed=1
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+trainable params: 590592
+  ep0 val_acc=0.510 worst=0.537 gap=0.029 eps_spent=3.40
+  ep1 val_acc=0.515 worst=0.525 gap=0.047 eps_spent=3.99
+  -> worst=0.435 gap=0.126
+RUN ablation rho_0.0 seed=1
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+trainable params: 590592
+  ep0 val_acc=0.526 worst=0.537 gap=0.061 eps_spent=3.40
+  ep1 val_acc=0.525 worst=0.525 gap=0.041 eps_spent=3.99
+  -> worst=0.435 gap=0.100
+RUN ablation rho_0.9 seed=1
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+trainable params: 590592
+  ep0 val_acc=0.519 worst=0.568 gap=0.004 eps_spent=3.40
+  ep1 val_acc=0.534 worst=0.562 gap=0.031 eps_spent=3.99
+  -> worst=0.450 gap=0.093
+RUN ablation rho_0.99 seed=1
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+trainable params: 590592
+  ep0 val_acc=0.522 worst=0.556 gap=0.026 eps_spent=3.40
+  ep1 val_acc=0.529 worst=0.537 gap=0.040 eps_spent=3.99
+  -> worst=0.443 gap=0.082
+RUN ablation source_valloss seed=1
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+trainable params: 590592
+  ep0 val_acc=0.515 worst=0.543 gap=0.034 eps_spent=3.40
+  ep1 val_acc=0.519 worst=0.512 gap=0.054 eps_spent=3.99
+  -> worst=0.458 gap=0.101
+RUN ablation source_accdeficit seed=1
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+trainable params: 590592
+  ep0 val_acc=0.521 worst=0.562 gap=0.010 eps_spent=3.40
+  ep1 val_acc=0.527 worst=0.543 gap=0.055 eps_spent=3.99
+  -> worst=0.458 gap=0.071
+ablations complete: 8
+---- cell 10 took 1793s (elapsed 9047s)
+
+########## exec code-cell 11  (t=9047s / 02:34:25) ##########
+AGS ablations at eps = 4.0 (DP-SGD worst = 0.454 )
+                  acc_worst        gap     acc_avg    
+                       mean std   mean std    mean std
+variant                                               
+range_0.25_2.0        0.435 NaN  0.126 NaN   0.505 NaN
+range_0.5_1.5         0.450 NaN  0.102 NaN   0.508 NaN
+range_0.75_1.25       0.466 NaN  0.069 NaN   0.502 NaN
+rho_0.0               0.435 NaN  0.100 NaN   0.499 NaN
+rho_0.9               0.450 NaN  0.093 NaN   0.508 NaN
+rho_0.99              0.443 NaN  0.082 NaN   0.499 NaN
+source_accdeficit     0.458 NaN  0.071 NaN   0.502 NaN
+source_valloss        0.458 NaN  0.101 NaN   0.505 NaN
+<Figure size 700x400 with 1 Axes>
+
+[Image saved to: /var/folders/4g/fg42mbhn5b9_0z4kfpcvm2rr0000gn/T/tmpwbnth0p2.png]
+---- cell 11 took 0s (elapsed 9047s)
+
+=====> FULL RUN COMPLETE in 9047s (2.51h) <=====
+per-cell seconds: ['0:9', '1:0', '2:41', '3:63', '4:2', '5:399', '6:61', '7:0', '8:6678', '9:2', '10:1793', '11:0']
+SAVE_DIR: /content/dprlhf_out/
+artifacts: ['census_pythia-160m_region.json', 'fig_ablation.png', 'fig_mechanism.png', 'fig_privacy_fairness.png', 'fig_worst_ci.png', 'nonprivate.json', 'pairs_region.pkl', 'results.jsonl', 'results_ablation.jsonl', 'table_ablation.csv', 'table_delta_vs_dpsgd.csv', 'table_gap_vs_np.csv', 'table_main.csv', 'table_privacy.csv', 'tok_pythia-160m_256_region_26886.pt']
+results.jsonl: 32 runs recorded
+results_ablation.jsonl: 8 runs recorded
