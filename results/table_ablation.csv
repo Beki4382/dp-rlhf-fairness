@@ -1,0 +1,11 @@
+,acc_worst,acc_worst,gap,gap,acc_avg,acc_avg
+,mean,std,mean,std,mean,std
+variant,,,,,,
+range_0.25_2.0,0.435,,0.126,,0.505,
+range_0.5_1.5,0.45,,0.102,,0.508,
+range_0.75_1.25,0.466,,0.069,,0.502,
+rho_0.0,0.435,,0.1,,0.499,
+rho_0.9,0.45,,0.093,,0.508,
+rho_0.99,0.443,,0.082,,0.499,
+source_accdeficit,0.458,,0.071,,0.502,
+source_valloss,0.458,,0.101,,0.505,
